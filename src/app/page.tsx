@@ -1,31 +1,39 @@
-import Image from "next/image";
+import { About } from "@/components/About";
+import { AnnouncementBar } from "@/components/AnnouncementBar";
+import { Contact } from "@/components/Contact";
+import { Donate } from "@/components/Donate";
+import { Hero } from "@/components/Hero";
+import { Impact } from "@/components/Impact";
+import { Innovation } from "@/components/Innovation";
+import { Partners } from "@/components/Partners";
+import { Services } from "@/components/Services";
+import { Stories } from "@/components/Stories";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import { TheraPay } from "@/components/TheraPay";
 
 export default function Home() {
   return (
-    <main className="site-shell">
-      <header className="site-header">
-        <Image
-          src="/assets/logo-1.png"
-          alt="Dynalimb"
-          width={160}
-          height={64}
-          priority
-          className="brand-logo"
-        />
-      </header>
-
-      <section className="intro" aria-labelledby="page-title">
-        <p className="eyebrow">Website foundation</p>
-        <h1 id="page-title">Dynalimb</h1>
-        <p className="intro-copy">
-          The website is ready to take shape, one section at a time.
-        </p>
-      </section>
-
-      <footer className="site-footer">
-        <span>Dynalimb</span>
-        <span>Website in progress</span>
-      </footer>
-    </main>
+    <>
+      <AnnouncementBar />
+      <SiteHeader />
+      <main>
+        <Hero />
+        <About />
+        <Services />
+        <Innovation />
+        {/* TheraPay stays pinned while the next section in this wrapper
+            slides over it. Put the following section inside .curtain. */}
+        <div className="curtain">
+          <TheraPay />
+          <Impact />
+          <Stories />
+        </div>
+        <Donate />
+        <Partners />
+        <Contact />
+      </main>
+      <SiteFooter />
+    </>
   );
 }
