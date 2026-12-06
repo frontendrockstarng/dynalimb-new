@@ -32,7 +32,7 @@ const TOOLS: Tool[] = [
     name: "DynaX Studio",
     tag: "studio.dynax.app",
     body: "Desktop CAD for sockets, orthoses, covers and custom fabrication tools.",
-    image: "/assets/service-3d.jpg",
+    image: "/assets/service-3d.webp",
     alt: "A 3D printer producing a custom part",
   },
   {
@@ -55,7 +55,7 @@ const TOOLS: Tool[] = [
     name: "Spatial Agent",
     tag: "AI-guided design",
     body: "Socket design built on clinician-validated rules.",
-    image: "/assets/about-fitting.jpg",
+    image: "/assets/about-fitting.webp",
     alt: "A clinician kneeling beside a patient trying a prosthetic leg",
     position: "center 35%",
   },
@@ -63,7 +63,7 @@ const TOOLS: Tool[] = [
     name: "TheraPay",
     tag: "Care financing",
     body: "Rehab credit that lowers the upfront cost of care.",
-    image: "/assets/therapay.jpg",
+    image: "/assets/therapay.webp",
     alt: "A person tying the shoe on their prosthetic leg",
   },
 ];

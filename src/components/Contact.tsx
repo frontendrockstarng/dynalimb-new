@@ -14,6 +14,7 @@ const CARDS: {
   btn: string;
   image: string;
   alt: string;
+  position: string;
 }[] = [
   {
     tab: "patient",
@@ -23,8 +24,9 @@ const CARDS: {
     ],
     cta: "Get patient support",
     btn: "btn--primary",
-    image: "/assets/contact-rehab.jpg",
-    alt: "A physiotherapist helps a man with a prosthetic leg through a stretching exercise",
+    image: "/assets/about-fitting.webp",
+    alt: "A clinician kneeling beside a patient to fit his prosthetic leg",
+    position: "center 40%",
   },
   {
     tab: "partner",
@@ -35,8 +37,9 @@ const CARDS: {
     ],
     cta: "Partner with us",
     btn: "btn--outline-dark",
-    image: "/assets/contact-rehab.jpg",
-    alt: "",
+    image: "/assets/footer-team.webp",
+    alt: "Two healthcare professionals standing back to back",
+    position: "center 20%",
   },
 ];
 
@@ -76,7 +79,7 @@ export function Contact() {
                   fill
                   quality={90}
                   sizes="(width < 768px) 100vw, 50vw"
-                  style={{ objectPosition: "center 45%" }}
+                  style={{ objectPosition: c.position }}
                 />
               </div>
               <div className="contact-card__body">

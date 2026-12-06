@@ -6,7 +6,7 @@ const SERVICES = [
   {
     title: "Prosthetics & Orthotics",
     body: "We bring together clinical expertise, digital innovation and advanced manufacturing to deliver better prosthetic and orthotic care.",
-    image: "/assets/service-prosthetics.jpg",
+    image: "/assets/service-prosthetics.webp",
     alt: "Two people sitting on the floor wearing prosthetic legs and sneakers",
     position: "center 40%",
     tone: "teal",
@@ -14,7 +14,7 @@ const SERVICES = [
   {
     title: "3D Design & manufacturing",
     body: "3D scanning, digital modelling and advanced fabrication to produce custom devices locally.",
-    image: "/assets/service-3d.jpg",
+    image: "/assets/service-3d.webp",
     alt: "Close-up of a 3D printer nozzle printing a part",
     position: "center",
     tone: "blue",
@@ -22,7 +22,7 @@ const SERVICES = [
   {
     title: "Clinical care & rehabilitation",
     body: "From assessment and fitting to rehabilitation and follow-up, we support you throughout your journey.",
-    image: "/assets/service-rehab.jpg",
+    image: "/assets/service-rehab.webp",
     alt: "A physiotherapist stretching a patient's prosthetic leg",
     position: "center 30%",
     tone: "lilac",

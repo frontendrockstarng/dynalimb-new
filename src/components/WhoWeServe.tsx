@@ -18,12 +18,12 @@ const AUDIENCES: Audience[] = [
   },
   {
     label: "Orthopaedic and rehabilitation patients",
-    image: "/assets/about-child.jpg",
+    image: "/assets/about-child.webp",
     alt: "A clinician fitting a support harness on a young girl",
   },
   {
     label: "Hospitals and healthcare institutions",
-    image: "/assets/footer-team.jpg",
+    image: "/assets/footer-team.webp",
     alt: "Two healthcare professionals standing back to back",
     position: "center 25%",
   },

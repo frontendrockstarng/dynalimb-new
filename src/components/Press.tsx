@@ -24,13 +24,13 @@ const ARTICLES: Article[] = [
   {
     title: "Dynalimb wins $40,000 grant from infinity tech ventures",
     date: "2026-06-21",
-    image: "/assets/about-fitting.jpg",
+    image: "/assets/about-fitting.webp",
     alt: "A Dynalimb clinician fitting a prosthetic leg",
   },
   {
     title: "Dynalimb wins $40,000 grant from infinity tech ventures",
     date: "2026-06-21",
-    image: "/assets/service-3d.jpg",
+    image: "/assets/service-3d.webp",
     alt: "A 3D printer producing a prosthetic part",
   },
   {

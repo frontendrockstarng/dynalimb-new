@@ -63,7 +63,7 @@ export function TheraPay() {
       <div className="therapay__scene">
         <div className="therapay__bg" aria-hidden="true">
           <Image
-            src="/assets/therapay.jpg"
+            src="/assets/therapay.webp"
             alt=""
             fill
             sizes="100vw"

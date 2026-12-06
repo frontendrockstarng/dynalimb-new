@@ -144,7 +144,7 @@ export function SiteFooter() {
 
           <Reveal className="site-footer__photo" delay={0.2}>
             <Image
-              src="/assets/footer-team.jpg"
+              src="/assets/footer-team.webp"
               alt="A doctor and a nurse from the Dynalimb care team"
               fill
               quality={90}

@@ -6,17 +6,17 @@ import { StickyGallery } from "./StickyGallery";
 
 const IMAGES = [
   {
-    src: "/assets/about-taping.jpg",
+    src: "/assets/about-taping.webp",
     alt: "A clinician applying kinesiology tape to a patient's back",
     position: "40% center",
   },
   {
-    src: "/assets/about-fitting.jpg",
+    src: "/assets/about-fitting.webp",
     alt: "A man with a prosthetic leg working with a physiotherapist",
     position: "center",
   },
   {
-    src: "/assets/about-child.jpg",
+    src: "/assets/about-child.webp",
     alt: "A specialist fitting a harness on a young girl",
     position: "65% center",
   },
