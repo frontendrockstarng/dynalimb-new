@@ -117,7 +117,15 @@ export function PageHero({
                 const cls = `btn ${a.variant === "outline" ? "btn--outline-light" : "btn--primary"} btn--lg`;
                 const label = <BlurText text={a.label} delay={0.5 + i * 0.08} stagger={0.01} instant />;
                 return a.href ? (
-                  <Reveal key={a.label} as="a" href={a.href} className={cls} delay={0.4 + i * 0.08} instant>
+                  <Reveal
+                    key={a.label}
+                    as="a"
+                    href={a.href}
+                    className={cls}
+                    delay={0.4 + i * 0.08}
+                    instant
+                    {...(/^https?:\/\//.test(a.href) && { target: "_blank", rel: "noopener noreferrer" })}
+                  >
                     {label}
                   </Reveal>
                 ) : (

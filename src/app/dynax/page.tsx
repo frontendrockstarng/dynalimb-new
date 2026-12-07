@@ -33,7 +33,7 @@ export default function DynaXPage() {
           image="/assets/dynaxHero.webp"
           imagePosition="center 35%"
           actions={[
-            { label: "Explore DynaX", href: "#explore" },
+            { label: "Explore DynaX", href: "https://www.dynax.app" },
             { label: "Talk to our Team", contact: "partner", variant: "outline" },
           ]}
         />

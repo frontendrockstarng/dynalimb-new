@@ -5442,7 +5442,7 @@ a.press-card__link:hover .press-card__title {
   padding-block: clamp(4rem, 8vw, 6.5rem);
   background: var(--white);
   color: var(--ink);
-  /* the hero's "Explore DynaX" button scrolls here; clear the sticky header */
+  /* clear the sticky header when linked to as #explore */
   scroll-margin-top: var(--header-h);
 }
 
