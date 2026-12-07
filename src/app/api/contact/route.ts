@@ -16,7 +16,9 @@ const TO = process.env.CONTACT_TO || "dynalimb@gmail.com";
 
 type Field = { key: string; label: string; required?: boolean; max: number; kind?: "email" | "phone"; options?: string[] };
 
-const FORMS: Record<"patient" | "partner", { title: string; fields: Field[] }> = {
+type FormType = "patient" | "partner" | "donate";
+
+const FORMS: Record<FormType, { title: string; fields: Field[] }> = {
   patient: {
     title: "Patient enquiry",
     fields: [
@@ -39,7 +41,18 @@ const FORMS: Record<"patient" | "partner", { title: string; fields: Field[] }> =
       { key: "message", label: "Message", max: 3000 },
     ],
   },
+  donate: {
+    title: "Christmas campaign donation",
+    fields: [
+      { key: "fullName", label: "Full name", required: true, max: 120 },
+      { key: "email", label: "Email", required: true, max: 160, kind: "email" },
+      { key: "phone", label: "Phone number", required: true, max: 40, kind: "phone" },
+      { key: "amount", label: "Amount given", required: true, max: 60 },
+    ],
+  },
 };
+
+const isFormType = (t: unknown): t is FormType => t === "patient" || t === "partner" || t === "donate";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^\+?[\d\s().-]{7,20}$/;
@@ -75,7 +88,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: true });
   }
 
-  const type = body.type === "partner" ? "partner" : body.type === "patient" ? "patient" : null;
+  const type = isFormType(body.type) ? body.type : null;
   if (!type) return Response.json({ error: "Invalid form." }, { status: 400 });
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
@@ -109,7 +122,12 @@ export async function POST(request: Request) {
     );
   }
 
-  const who = type === "patient" ? `${values.firstName} ${values.lastName}` : values.business;
+  const who =
+    type === "patient"
+      ? `${values.firstName} ${values.lastName}`
+      : type === "donate"
+        ? values.fullName
+        : values.business;
   const subject = oneLine(`${form.title} — ${who}`);
   const rows = form.fields.filter((f) => values[f.key]);
 

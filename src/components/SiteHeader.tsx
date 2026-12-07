@@ -136,7 +136,7 @@ export function SiteHeader() {
 
           {/* CTAs repeated inside the panel for small screens */}
           <div className="nav__ctas">
-            <Link href="/#donate" className="btn btn--primary" onClick={close}>
+            <Link href="/donate" className="btn btn--primary" onClick={close}>
               Support a child
             </Link>
             <a
@@ -154,7 +154,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="site-header__actions">
-          <Reveal instant as="a" href="/#donate" className="btn btn--primary site-header__support" delay={0.1}>
+          <Reveal instant as="a" href="/donate" className="btn btn--primary site-header__support" delay={0.1}>
             <BlurText instant text="Support a child" delay={0.3} stagger={0.015} />
           </Reveal>
           <Reveal instant

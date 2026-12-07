@@ -4,6 +4,7 @@ import Image from "next/image";
 import { openContact, type ContactTab } from "@/lib/contactOptions";
 import { BlurText } from "./BlurText";
 import { ContactDrawer } from "./ContactDrawer";
+import { GiveModal } from "./GiveModal";
 import { Reveal } from "./Reveal";
 
 const CARDS: {
@@ -111,6 +112,7 @@ export function Contact() {
       </div>
 
       <ContactDrawer />
+      <GiveModal />
     </section>
   );
 }

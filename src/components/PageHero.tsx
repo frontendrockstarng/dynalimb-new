@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { openContact, type ContactTab } from "@/lib/contactOptions";
+import { openGive } from "@/lib/campaign";
+import { openContact, type ContactPreset, type ContactTab } from "@/lib/contactOptions";
 import { BlurText } from "./BlurText";
 import { Reveal } from "./Reveal";
 
@@ -10,7 +11,13 @@ import { Reveal } from "./Reveal";
 export type HeroAction = {
   label: string;
   variant?: "primary" | "outline";
-} & ({ href: string; contact?: never } | { contact: ContactTab; href?: never });
+} & (
+  | { href: string; contact?: never; preset?: never; give?: never }
+  /** `preset` prefills the form, e.g. { interest: "…" } */
+  | { contact: ContactTab; preset?: ContactPreset; href?: never; give?: never }
+  /** Opens the bank details modal (Christmas campaign) */
+  | { give: true; href?: never; contact?: never; preset?: never }
+);
 
 type PageHeroProps = {
   /** Used for aria-labelledby, e.g. "about-hero-title" */
@@ -119,7 +126,7 @@ export function PageHero({
                     as="button"
                     type="button"
                     className={cls}
-                    onClick={() => openContact(a.contact)}
+                    onClick={() => (a.give ? openGive() : openContact(a.contact, a.preset))}
                     delay={0.4 + i * 0.08}
                     instant
                   >

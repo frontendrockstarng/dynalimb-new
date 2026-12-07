@@ -12,7 +12,7 @@ export function AnnouncementBar() {
           text="This Christmas, help us give 10 children a prosthetic limb."
           stagger={0.008}
         />
-        <Link href="/#donate" className="announcement__link">
+        <Link href="/donate" className="announcement__link">
           <BlurText instant text="Give now" delay={0.45} />
           <Reveal instant as="span" className="announcement__arrow-wrap reveal--x" delay={0.6}>
             <svg className="announcement__arrow" viewBox="0 0 28 14" fill="none" aria-hidden="true">

@@ -11,24 +11,24 @@ const COMPANY = [
   { label: "What we do", href: "/services" },
   { label: "DynaX", href: "/dynax" },
   { label: "TheraPay", href: "/therapay" },
+  { label: "Give", href: "/donate" },
 ];
 
 const ADDRESS = "9 Odogbolu St, off shyllon bustop, palmgrove, Lagos 102215, Lagos";
 const PHONE = "+2347017207456";
 const EMAIL = "dynalimb@gmail.com";
 
-// TODO: replace with Dynalimb's real profile links
 const SOCIALS = [
   {
     name: "LinkedIn",
-    href: "#",
+    href: "https://www.linkedin.com/company/dynalimb-technologies/",
     icon: (
       <path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm3.2 7.2V18h2.5v-7.8H7.2Zm1.25-3.9a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9ZM11.4 10.2V18h2.5v-4.1c0-1.1.2-2.1 1.55-2.1 1.32 0 1.35 1.24 1.35 2.17V18h2.5v-4.52c0-2.2-.47-3.9-3.05-3.9-1.24 0-2.07.68-2.4 1.32h-.03v-1.1H11.4Z" />
     ),
   },
   {
     name: "Instagram",
-    href: "#",
+    href: "https://www.instagram.com/dynalimb/",
     icon: (
       <path
         fillRule="evenodd"
@@ -38,7 +38,7 @@ const SOCIALS = [
   },
   {
     name: "Facebook",
-    href: "#",
+    href: "https://www.facebook.com/dynalimb.prostheticsorthotics/",
     icon: (
       <path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-4.6v-6.6h2.2l.35-2.6H15.4V10.2c0-.75.22-1.27 1.3-1.27h1.38V6.6c-.24-.03-1.06-.1-2-.1-1.98 0-3.33 1.2-3.33 3.42v1.88H10.5v2.6h2.25V21H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" />
     ),
@@ -95,7 +95,7 @@ export function SiteFooter() {
                 </li>
               ))}
             </ul>
-            <Reveal as="a" href="/#donate" className="btn btn--primary site-footer__donate" delay={0.35}>
+            <Reveal as="a" href="/donate" className="btn btn--primary site-footer__donate" delay={0.35}>
               <BlurText text="Donate now" delay={0.45} stagger={0.02} />
             </Reveal>
           </nav>

@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, type CSSProperties } from "react";
+import { openGive } from "@/lib/campaign";
 import { StickyGallery } from "./StickyGallery";
 
 /**
@@ -186,12 +188,12 @@ export function Donate() {
                 This Christmas, help us make mobility possible for 10 children.
               </p>
               <div className="donate__ctas donate__reveal">
-                <a href="#donate-now" className="btn btn--primary">
+                <button type="button" className="btn btn--primary" onClick={openGive} aria-haspopup="dialog">
                   Donate now
-                </a>
-                <a href="#christmas-campaign" className="btn btn--outline-dark">
+                </button>
+                <Link href="/donate" className="btn btn--outline-dark">
                   Learn more
-                </a>
+                </Link>
               </div>
             </div>
           </div>

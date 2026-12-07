@@ -5,6 +5,7 @@ import {
   CONTACT_EVENT,
   PARTNER_INTERESTS,
   PATIENT_SERVICES,
+  type ContactRequest,
   type ContactTab,
 } from "@/lib/contactOptions";
 
@@ -45,12 +46,44 @@ const FORMS: Record<ContactTab, { intro: string; submit: string; fields: FieldDe
       { key: "message", label: "Message", type: "textarea", placeholder: "Anything you'd like us to know (optional)" },
     ],
   },
+  // Christmas campaign: "I've made a transfer" in the bank details modal (no tab of its own)
+  donate: {
+    intro:
+      "Tell us about your gift so our campaign team can thank you and keep you updated on the children you help.",
+    submit: "Send",
+    fields: [
+      { key: "fullName", label: "Full name", required: true, autoComplete: "name" },
+      { key: "email", label: "Email address", type: "email", required: true, autoComplete: "email", placeholder: "you@example.com" },
+      { key: "phone", label: "Phone number", type: "tel", required: true, autoComplete: "tel", placeholder: "+234 800 000 0000" },
+      { key: "amount", label: "Amount given", required: true, placeholder: "e.g. ₦50,000" },
+    ],
+  },
 };
 
+/** Tabs shown in the switcher; the donate form opens on its own. */
 const TABS: { id: ContactTab; label: string }[] = [
   { id: "patient", label: "For patients" },
   { id: "partner", label: "For hospitals & NGOs" },
 ];
+const PANES: ContactTab[] = ["patient", "partner", "donate"];
+
+const HEADINGS: Record<ContactTab, { eyebrow: string; title: string }> = {
+  patient: { eyebrow: "Contact us", title: "Let’s take the next step" },
+  partner: { eyebrow: "Contact us", title: "Let’s take the next step" },
+  donate: { eyebrow: "The Christmas campaign", title: "Tell us about your gift" },
+};
+
+const THANKS: Record<ContactTab, (v: Values) => string> = {
+  patient: () =>
+    "We've received your request. Someone from our team will contact you soon to guide you on the next steps.",
+  partner: (v) =>
+    `We've received ${v.business ? `${v.business}'s` : "your"} enquiry and will be in touch soon to explore how we can work together.`,
+  donate: () =>
+    "We've received your details. Our campaign team will confirm your gift and keep you updated on the children it supports.",
+};
+
+const firstName = (tab: ContactTab, v: Values) =>
+  tab === "patient" ? v.firstName : tab === "donate" ? v.fullName?.trim().split(/\s+/)[0] : "";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^\+?[\d\s().-]{7,20}$/;
@@ -78,16 +111,27 @@ export function ContactDrawer() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [phase, setPhase] = useState<"closed" | "open" | "closing">("closed");
   const [tab, setTab] = useState<ContactTab>("patient");
-  const [values, setValues] = useState<Record<ContactTab, Values>>({ patient: empty("patient"), partner: empty("partner") });
-  const [errors, setErrors] = useState<Record<ContactTab, Record<string, string>>>({ patient: {}, partner: {} });
-  const [status, setStatus] = useState<Record<ContactTab, Status>>({ patient: "idle", partner: "idle" });
-  const [serverError, setServerError] = useState<Record<ContactTab, string>>({ patient: "", partner: "" });
+  const [values, setValues] = useState<Record<ContactTab, Values>>({
+    patient: empty("patient"),
+    partner: empty("partner"),
+    donate: empty("donate"),
+  });
+  const [errors, setErrors] = useState<Record<ContactTab, Record<string, string>>>({ patient: {}, partner: {}, donate: {} });
+  const [status, setStatus] = useState<Record<ContactTab, Status>>({ patient: "idle", partner: "idle", donate: "idle" });
+  const [serverError, setServerError] = useState<Record<ContactTab, string>>({ patient: "", partner: "", donate: "" });
   const closeTimer = useRef(0);
   const uid = useId();
 
-  const open = useCallback((which: ContactTab) => {
+  const open = useCallback((which: ContactTab, preset?: Values) => {
     window.clearTimeout(closeTimer.current);
     setTab(which);
+    // Preselect options (e.g. "Refer a child") without wiping what's typed
+    if (preset) {
+      const known = Object.fromEntries(
+        Object.entries(preset).filter(([k]) => FORMS[which].fields.some((f) => f.key === k)),
+      );
+      setValues((v) => ({ ...v, [which]: { ...v[which], ...known } }));
+    }
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) dialog.showModal();
     // next frame so the slide-in transition runs
@@ -105,7 +149,10 @@ export function ContactDrawer() {
 
   // Open from anywhere via openContact()
   useEffect(() => {
-    const onOpen = (e: Event) => open((e as CustomEvent<ContactTab>).detail ?? "patient");
+    const onOpen = (e: Event) => {
+      const req = (e as CustomEvent<ContactRequest | undefined>).detail;
+      open(req?.tab ?? "patient", req?.preset);
+    };
     window.addEventListener(CONTACT_EVENT, onOpen);
     return () => {
       window.removeEventListener(CONTACT_EVENT, onOpen);
@@ -190,6 +237,7 @@ export function ContactDrawer() {
   };
 
   const tabIndex = TABS.findIndex((t) => t.id === tab);
+  const heading = HEADINGS[tab];
 
   return (
     <dialog
@@ -204,9 +252,9 @@ export function ContactDrawer() {
       <div className="contact-drawer__panel" data-tab={tab}>
         <header className="contact-drawer__head">
           <div>
-            <p className="contact-drawer__eyebrow">Contact us</p>
+            <p className="contact-drawer__eyebrow">{heading.eyebrow}</p>
             <h2 id={`${uid}-title`} className="contact-drawer__title">
-              Let&rsquo;s take the next step
+              {heading.title}
             </h2>
           </div>
           <button type="button" className="contact-drawer__close" onClick={close} aria-label="Close contact form">
@@ -216,7 +264,13 @@ export function ContactDrawer() {
           </button>
         </header>
 
-        <div className="contact-drawer__tabs" role="tablist" aria-label="Who is getting in touch?" onKeyDown={onTabKey}>
+        <div
+          className="contact-drawer__tabs"
+          role="tablist"
+          aria-label="Who is getting in touch?"
+          onKeyDown={onTabKey}
+          hidden={tab === "donate"}
+        >
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -236,8 +290,9 @@ export function ContactDrawer() {
         </div>
 
         <div className="contact-drawer__body">
-          {TABS.map(({ id }) => {
+          {PANES.map((id) => {
             const def = FORMS[id];
+            const name = firstName(id, values[id]);
             const st = status[id];
             const v = values[id];
             const er = errors[id];
@@ -245,8 +300,8 @@ export function ContactDrawer() {
               <div
                 key={id}
                 id={`${uid}-panel-${id}`}
-                role="tabpanel"
-                aria-labelledby={`${uid}-tab-${id}`}
+                role={id === "donate" ? undefined : "tabpanel"}
+                aria-labelledby={id === "donate" ? `${uid}-title` : `${uid}-tab-${id}`}
                 className="contact-drawer__pane"
                 hidden={tab !== id}
               >
@@ -257,12 +312,8 @@ export function ContactDrawer() {
                         <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </span>
-                    <h3>Thank you{id === "patient" && v.firstName ? `, ${v.firstName}` : ""}!</h3>
-                    <p>
-                      {id === "patient"
-                        ? "We've received your request. Someone from our team will contact you soon to guide you on the next steps."
-                        : `We've received ${v.business ? `${v.business}'s` : "your"} enquiry and will be in touch soon to explore how we can work together.`}
-                    </p>
+                    <h3>Thank you{name ? `, ${name}` : ""}!</h3>
+                    <p>{THANKS[id](v)}</p>
                     <div className="contact-drawer__done-actions">
                       <button type="button" className="btn btn--primary" onClick={close}>
                         Close

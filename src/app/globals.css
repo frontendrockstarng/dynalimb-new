@@ -5829,3 +5829,709 @@ a.press-card__link:hover .press-card__title {
     transform: none;
   }
 }
+
+/* =========================================================================
+   Donate page — the Christmas campaign (Campaign.tsx, app/donate/page.tsx)
+   ========================================================================= */
+
+/* Contact drawer: the pledge form opens without the patient/partner tabs */
+.contact-drawer__tabs[hidden] {
+  display: none;
+}
+
+.contact-drawer__panel[data-tab="donate"] .contact-drawer__body {
+  padding-top: 2rem;
+}
+
+/* Hero: keep the child in frame on narrow screens */
+@media (width < 768px) {
+  .hero--donate .hero__image {
+    object-position: 80% center !important;
+  }
+}
+
+/* Shared section heading */
+.cmp-head__eyebrow {
+  margin-bottom: 0.75rem;
+  color: var(--teal);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.cmp-head__title {
+  max-width: 18em;
+  color: #2a2b30;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: var(--heading-weight);
+  line-height: 1.06;
+}
+
+.cmp-head__copy {
+  max-width: 36rem;
+  margin-top: 1.25rem;
+  color: #3d424d;
+  font-size: clamp(1rem, 1.3vw, 1.1875rem);
+  line-height: 1.65;
+}
+
+.cmp-head--light .cmp-head__title {
+  color: var(--white);
+}
+
+.cmp-head--light .cmp-head__copy {
+  color: rgb(255 255 255 / 0.82);
+}
+
+/* --- Why this matters + progress ---------------------------------------- */
+.cmp-why {
+  padding-block: clamp(4rem, 8vw, 7rem);
+  background: var(--white);
+  scroll-margin-top: var(--header-h);
+}
+
+.cmp-why__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+/* Three children: one tall portrait on the left, two stacked on the right */
+.cmp-why__collage {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+  aspect-ratio: 1 / 1.05;
+}
+
+.cmp-why__photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #eaf9fd;
+}
+
+.cmp-why__photo img {
+  object-fit: cover;
+  transition: scale 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cmp-why__photo:hover img {
+  scale: 1.04;
+}
+
+.cmp-why__photo--1 {
+  grid-row: 1 / span 2;
+}
+
+.cmp-why__photo--1 img {
+  object-position: center 35%;
+}
+
+.cmp-why__photo--2 img,
+.cmp-why__photo--3 img {
+  object-position: center 30%;
+}
+
+.cmp-why__text .cmp-progress {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.cmp-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 22px;
+  background: #eaf9fd;
+}
+
+.cmp-progress__eyebrow {
+  color: #0d8a91;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cmp-progress__bar {
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px #cfe9ef;
+}
+
+.cmp-progress__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #0d8a91, var(--teal));
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cmp-progress__goal {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  color: var(--navy);
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  font-weight: 600;
+}
+
+.cmp-progress__num {
+  font-family: var(--font-heading);
+  font-size: clamp(3.5rem, 6vw, 5rem);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--tracking-heading);
+  line-height: 0.9;
+}
+
+.cmp-progress__facts {
+  color: #3d424d;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.cmp-progress__btn {
+  margin-top: 0.4rem;
+  background: var(--navy);
+  color: var(--white);
+  --btn-fill: var(--teal);
+}
+
+.cmp-progress__btn:hover,
+.cmp-progress__btn:focus-visible {
+  color: var(--navy);
+  border-color: var(--teal);
+}
+
+/* --- Every child receives ------------------------------------------------ */
+.cmp-support {
+  padding-block: clamp(4rem, 8vw, 7rem);
+  background: #eaf9fd;
+}
+
+.cmp-support__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 1.8vw, 1.5rem);
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cmp-support__card {
+  padding: clamp(1.4rem, 2.2vw, 2rem);
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 18px 40px -30px rgb(11 11 61 / 0.35);
+}
+
+.cmp-support__icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 1.4rem;
+  border-radius: 16px;
+  background: #d4f4f6;
+  color: #0b6f75;
+}
+
+.cmp-support__icon svg {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.cmp-support__title {
+  color: var(--navy);
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  font-weight: var(--heading-weight);
+  line-height: 1.15;
+}
+
+.cmp-support__text {
+  margin-top: 0.6rem;
+  color: #3d424d;
+  font-size: 0.9875rem;
+  line-height: 1.6;
+}
+
+/* --- Ways to give -------------------------------------------------------- */
+.cmp-ways {
+  padding-block: clamp(4rem, 8vw, 7rem);
+  background: var(--white);
+}
+
+.cmp-ways__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 1.8vw, 1.5rem);
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cmp-way {
+  --card-bg: #a9e9ee;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 2.6vw, 2.25rem);
+  border-radius: 22px;
+  background: var(--card-bg);
+}
+
+.cmp-way--blue {
+  --card-bg: #c8d5fd;
+}
+
+.cmp-way--lilac {
+  --card-bg: #e0c8fb;
+}
+
+.cmp-way__num {
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1;
+  opacity: 0.35;
+}
+
+.cmp-way__title {
+  margin-top: 1.25rem;
+  color: #2a2b30;
+  font-size: clamp(1.5rem, 2.1vw, 2rem);
+  font-weight: var(--heading-weight);
+  line-height: 1.08;
+}
+
+.cmp-way__text {
+  flex: 1;
+  margin-top: 0.75rem;
+  color: #2f333c;
+  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  line-height: 1.6;
+}
+
+.cmp-way__btn {
+  margin-top: 1.75rem;
+}
+
+/* --- Beneficiary selection ---------------------------------------------- */
+.cmp-select {
+  padding-block: clamp(4rem, 8vw, 7rem);
+  background: var(--navy);
+  color: var(--white);
+}
+
+.cmp-select__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cmp-select__step {
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.06);
+}
+
+.cmp-select__num {
+  color: var(--teal);
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 3.4vw, 3rem);
+  font-weight: var(--heading-weight);
+  line-height: 1;
+}
+
+.cmp-select__title {
+  margin-top: 1rem;
+  font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
+  font-weight: var(--heading-weight);
+  line-height: 1.2;
+}
+
+.cmp-select__text {
+  margin-top: 0.6rem;
+  color: rgb(255 255 255 / 0.78);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.cmp-select__note {
+  margin-top: 1.75rem;
+  color: rgb(255 255 255 / 0.75);
+  font-size: 0.9375rem;
+  font-style: italic;
+}
+
+.cmp-select__cta {
+  margin-top: 2rem;
+}
+
+/* --- Transparency -------------------------------------------------------- */
+.cmp-trust {
+  padding-block: clamp(4rem, 8vw, 7rem);
+  background: #eaf9fd;
+}
+
+.cmp-trust__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.cmp-trust__copy {
+  max-width: 34rem;
+  margin-top: 1.1rem;
+  color: #3d424d;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.65;
+}
+
+.cmp-trust__copy--strong {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.cmp-trust__media {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #d6ecf2;
+}
+
+.cmp-trust__media img {
+  object-fit: cover;
+}
+
+/* --- Responsive ---------------------------------------------------------- */
+@media (width < 1100px) {
+  .cmp-support__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cmp-select__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (width < 900px) {
+  .cmp-why__inner,
+  .cmp-trust__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .cmp-why__collage {
+    aspect-ratio: 1 / 0.9;
+  }
+
+  .cmp-ways__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (width < 640px) {
+  .cmp-head__title {
+    font-size: clamp(1.75rem, 8.5vw, 2rem);
+  }
+
+  .cmp-support__grid,
+  .cmp-select__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Long labels ("Become a corporate sponsor") wrap instead of overflowing */
+  .cmp-way__btn {
+    white-space: normal;
+    text-align: center;
+    padding-block: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmp-progress__bar span {
+    transition: none;
+  }
+}
+
+/* =========================================================================
+   Bank details modal — "Donate now" (GiveModal.tsx)
+   ========================================================================= */
+.give-modal {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 0;
+  background: rgb(11 11 61 / 0);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transition: background 0.3s ease;
+}
+
+.give-modal:not([open]) {
+  display: none;
+}
+
+.give-modal[open] {
+  display: grid;
+  place-items: center;
+}
+
+.give-modal::backdrop {
+  background: transparent;
+}
+
+.give-modal[data-phase="open"] {
+  background: rgb(11 11 61 / 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.give-modal__card {
+  position: relative;
+  width: min(100%, 30rem);
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 40px 90px -30px rgb(11 11 61 / 0.6);
+  opacity: 0;
+  translate: 0 18px;
+  scale: 0.97;
+  transition:
+    opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.give-modal[data-phase="open"] .give-modal__card {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+.give-modal__media {
+  position: relative;
+  height: clamp(9rem, 22vh, 12rem);
+  background: #eaf9fd;
+}
+
+.give-modal__media img {
+  object-fit: cover;
+}
+
+/* Soft fade from the photo into the card */
+.give-modal__media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 40%;
+  background: linear-gradient(transparent, rgb(255 255 255 / 0.85));
+}
+
+.give-modal__close {
+  position: absolute;
+  top: 0.875rem;
+  right: 0.875rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.92);
+  color: var(--navy);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.give-modal__close:hover {
+  background: var(--white);
+}
+
+.give-modal__close svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.give-modal__body {
+  padding: 1.25rem clamp(1.25rem, 4vw, 2rem) clamp(1.5rem, 4vw, 2rem);
+}
+
+.give-modal__eyebrow {
+  color: #0d8a91;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.give-modal__title {
+  margin-top: 0.35rem;
+  color: var(--navy);
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: var(--heading-weight);
+  line-height: 1.08;
+}
+
+.give-modal__intro {
+  margin-top: 0.6rem;
+  color: #3d424d;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.give-modal__notice {
+  margin-top: 1rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #f3d38a;
+  border-radius: 10px;
+  background: #fff8e6;
+  color: #6b4d00;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.give-modal__details {
+  margin: 1.25rem 0 0;
+  border: 1px solid #dbe9ef;
+  border-radius: 16px;
+  background: #f6fcfe;
+}
+
+.give-modal__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+}
+
+.give-modal__row + .give-modal__row {
+  border-top: 1px solid #e3eef2;
+}
+
+.give-modal__row dt {
+  flex-shrink: 0;
+  color: #5b6170;
+  font-size: 0.8125rem;
+}
+
+.give-modal__row dd {
+  margin: 0;
+  color: var(--navy);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.give-modal__row--number dd {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.give-modal__number {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.give-modal__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0 0.75rem;
+  border: 1px solid #bfe3ea;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.give-modal__copy:hover {
+  border-color: var(--teal);
+  background: #eaf9fd;
+}
+
+.give-modal__copy[data-copied] {
+  border-color: #0d8a91;
+  background: #0d8a91;
+  color: var(--white);
+}
+
+.give-modal__copy svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.give-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.give-modal__actions .btn {
+  flex: 1 1 auto;
+}
+
+.give-modal__note {
+  margin-top: 1rem;
+  color: #5b6170;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.give-modal__note a {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (width < 420px) {
+  .give-modal__row--number {
+    flex-wrap: wrap;
+  }
+
+  .give-modal__row--number dd {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .give-modal,
+  .give-modal__card {
+    transition-duration: 0.01s;
+  }
+}
