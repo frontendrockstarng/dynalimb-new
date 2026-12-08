@@ -26,19 +26,45 @@ export const CAMPAIGN = {
   endDate: null as string | null,
 };
 
-/**
- * Bank transfer details shown in the "Donate now" modal.
- * PLACEHOLDERS: replace with the real account, then set isPlaceholder to
- * false to remove the "sample details" notice from the modal.
- */
-export const BANK = {
-  isPlaceholder: true,
-  bankName: "Sample Bank Plc",
-  accountName: "Dynalimb Technologies Ltd",
-  accountNumber: "0123456789",
-  /** Suggested transfer narration, so the team can match gifts */
-  reference: "XMAS10 + your name",
+/** Currencies a donor can report in the "Tell us about your gift" form */
+export const DONATION_CURRENCIES = [
+  { value: "NGN", label: "₦ NGN" },
+  { value: "USD", label: "$ USD" },
+];
+
+export type BankAccount = {
+  /** Currency code; preselects the gift form's currency */
+  id: "NGN" | "USD";
+  /** Toggle label in the modal */
+  currency: string;
+  bankName: string;
+  accountName: string;
+  accountNumber: string;
+  /** For international (SWIFT) transfers */
+  swift?: string;
 };
+
+/** Bank accounts shown in the "Donate now" modal; the first is shown by default. */
+export const BANK_ACCOUNTS: BankAccount[] = [
+  {
+    id: "NGN",
+    currency: "Naira (₦)",
+    bankName: "Access Bank",
+    accountName: "Dynalimb Technologies Limited",
+    accountNumber: "1975949381",
+  },
+  {
+    id: "USD",
+    currency: "US Dollar ($)",
+    bankName: "Access Bank",
+    accountName: "Dynalimb Technologies Limited",
+    accountNumber: "1974948741",
+    swift: "ABNGNGLA",
+  },
+];
+
+/** Suggested transfer narration, so the team can match gifts */
+export const GIVE_REFERENCE = "XMAS10 + your name";
 
 /** Opens the bank details modal from anywhere (rendered by <Contact />). */
 export const GIVE_EVENT = "dynalimb:give";

@@ -7,13 +7,13 @@ import { Reveal } from "./Reveal";
 
 type Quote = { kind: "quote"; quote: string; name: string; role: string };
 type Visual =
-  | { kind: "image"; src: string; alt: string }
+  | { kind: "image"; src: string; alt: string; position?: string }
   | { kind: "video"; src: string; poster: string; label: string };
 type Story = (Quote & { tone: "charcoal" | "ink" }) | Visual;
 
 /**
  * Written testimonials. Add more here — the carousel lays them out
- * automatically. TODO: only Daniel's is real so far; text slots repeat it.
+ * automatically, repeating quotes to fill the text slots.
  */
 const QUOTES: Quote[] = [
   {
@@ -21,6 +21,14 @@ const QUOTES: Quote[] = [
     quote: "“I climbed my own stairs again six weeks after surgery. We practiced on those exact stairs.”",
     name: "Daniel Okafor",
     role: "Patient, Lagos",
+  },
+  {
+    kind: "quote",
+    quote:
+      "“I am fine. I am no longer walking with the Zimmer frame. I am now walking with the walking stick and sometimes I try to walk alone. Thank you for helping me.”",
+    // TODO: add the patient's name (with their consent) when available
+    name: "Dynalimb patient",
+    role: "From Zimmer frame to walking stick",
   },
 ];
 
@@ -49,6 +57,11 @@ const VISUALS: Visual[] = [
     label: "Patient story",
   },
   {
+    kind: "image",
+    src: "/assets/community-outreach.webp",
+    alt: "The Dynalimb team at a community outreach with a wheelchair user and a man on a crutch",
+  },
+  {
     kind: "video",
     src: "/assets/stories/video-3.mp4",
     poster: "/assets/stories/video-3-poster.jpg",
@@ -59,7 +72,12 @@ const VISUALS: Visual[] = [
     src: "/assets/stories/photo-4.jpg",
     alt: "The Dynalimb team with visiting partners holding prosthetic feet",
   },
-  // Used once there are enough quotes for a third run of the pattern
+  {
+    kind: "image",
+    src: "/assets/patient-leg-braces.webp",
+    alt: "A young patient lying down wearing custom full-leg braces",
+    position: "45% center",
+  },
   {
     kind: "image",
     src: "/assets/stories/photo-1.jpg",
@@ -225,6 +243,7 @@ function StoryCard({
           alt={hidden ? "" : story.alt}
           fill
           sizes="(width < 768px) 82vw, 40vw"
+          style={story.position ? { objectPosition: story.position } : undefined}
           draggable={false}
         />
       </figure>

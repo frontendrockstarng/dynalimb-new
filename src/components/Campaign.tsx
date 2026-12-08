@@ -354,12 +354,12 @@ export function CampaignTransparency() {
         </div>
         <Reveal className="cmp-trust__media reveal--up" delay={0.2}>
           <Image
-            src="/assets/stories/photo-1.jpg"
-            alt="Patients and their families with the Dynalimb team at the clinic"
+            src="/assets/team-banner.webp"
+            alt="Two members of the Dynalimb team beside a Dynalimb banner and a 3D printer"
             fill
             quality={90}
             sizes="(width < 768px) 90vw, 40vw"
-            style={{ objectPosition: "center 12%" }}
+            style={{ objectPosition: "center 30%" }}
           />
         </Reveal>
       </div>

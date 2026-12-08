@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { DONATION_CURRENCIES } from "@/lib/campaign";
 import { PARTNER_INTERESTS, PATIENT_SERVICES } from "@/lib/contactOptions";
 
 /**
@@ -47,6 +48,7 @@ const FORMS: Record<FormType, { title: string; fields: Field[] }> = {
       { key: "fullName", label: "Full name", required: true, max: 120 },
       { key: "email", label: "Email", required: true, max: 160, kind: "email" },
       { key: "phone", label: "Phone number", required: true, max: 40, kind: "phone" },
+      { key: "currency", label: "Currency", required: true, max: 8, options: DONATION_CURRENCIES.map((c) => c.value) },
       { key: "amount", label: "Amount given", required: true, max: 60 },
     ],
   },
@@ -128,7 +130,12 @@ export async function POST(request: Request) {
       : type === "donate"
         ? values.fullName
         : values.business;
-  const subject = oneLine(`${form.title} — ${who}`);
+  // Show the gift as one line, e.g. "Amount given: USD 50,000"
+  if (type === "donate") {
+    values.amount = `${values.currency} ${values.amount}`;
+    delete values.currency;
+  }
+  const subject = oneLine(`${form.title} — ${who}${type === "donate" ? ` (${values.amount})` : ""}`);
   const rows = form.fields.filter((f) => values[f.key]);
 
   const text = [

@@ -3534,6 +3534,35 @@ textarea.contact-form__control {
   color: var(--ink);
 }
 
+/* Select joined to the front of an input, e.g. currency + amount */
+.contact-form__addon {
+  display: flex;
+}
+
+.contact-form__addon .contact-form__select {
+  flex: 0 0 auto;
+}
+
+.contact-form__addon select.contact-form__control {
+  width: auto;
+  border-right-color: transparent;
+  border-radius: 12px 0 0 12px;
+  background-color: #eef1f6;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.contact-form__addon select.contact-form__control:focus {
+  position: relative;
+  border-right-color: var(--teal);
+}
+
+.contact-form__addon input {
+  flex: 1;
+  min-width: 0;
+  border-radius: 0 12px 12px 0;
+}
+
 .contact-form__error {
   margin-top: 0.35rem;
   color: #c5221f;
@@ -6400,19 +6429,46 @@ a.press-card__link:hover .press-card__title {
   line-height: 1.55;
 }
 
-.give-modal__notice {
-  margin-top: 1rem;
-  padding: 0.65rem 0.85rem;
-  border: 1px solid #f3d38a;
-  border-radius: 10px;
-  background: #fff8e6;
-  color: #6b4d00;
-  font-size: 0.8125rem;
-  line-height: 1.45;
+/* Naira / USD account toggle */
+.give-modal__currency {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 0.25rem;
+  margin-top: 1.1rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: #eef4f7;
+}
+
+.give-modal__currency button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #5b6170;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.give-modal__currency button:hover {
+  color: var(--navy);
+}
+
+.give-modal__currency button[aria-pressed="true"] {
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: 0 1px 4px rgb(11 11 61 / 0.12);
 }
 
 .give-modal__details {
-  margin: 1.25rem 0 0;
+  margin: 0.75rem 0 0;
   border: 1px solid #dbe9ef;
   border-radius: 16px;
   background: #f6fcfe;
@@ -6455,6 +6511,10 @@ a.press-card__link:hover .press-card__title {
   font-size: 1.375rem;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
+}
+
+.give-modal__number--sm {
+  font-size: 1.125rem;
 }
 
 .give-modal__copy {

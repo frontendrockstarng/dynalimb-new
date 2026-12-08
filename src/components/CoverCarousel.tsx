@@ -8,7 +8,9 @@ type Slide = { image: string; alt: string; position?: string };
 
 const SLIDES: Slide[] = [
   { image: "/assets/about-fitting.webp", alt: "A clinician kneeling beside a patient trying a new prosthetic leg" },
+  { image: "/assets/workshop-brace.webp", alt: "A Dynalimb technician assembling a custom leg brace", position: "center 45%" },
   { image: "/assets/about-child.webp", alt: "A clinician fitting a support harness on a young girl" },
+  { image: "/assets/expo-booth.webp", alt: "A table of 3D-printed prosthetic and orthotic devices beside a 3D printer", position: "center 66%" },
   { image: "/assets/service-rehab.webp", alt: "A physiotherapist stretching a patient’s prosthetic leg", position: "center 30%" },
   { image: "/assets/therapay.webp", alt: "A person tying the shoe on their prosthetic leg" },
   { image: "/assets/about-taping.webp", alt: "A therapist applying kinesiology tape to a patient’s back" },

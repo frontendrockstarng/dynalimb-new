@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { BANK, CAMPAIGN, GIVE_EVENT } from "@/lib/campaign";
+import { BANK_ACCOUNTS, CAMPAIGN, GIVE_EVENT, GIVE_REFERENCE } from "@/lib/campaign";
 import { openContact } from "@/lib/contactOptions";
 
 const CLOSE_MS = 300;
@@ -50,14 +50,16 @@ function CheckIcon() {
 export function GiveModal() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [phase, setPhase] = useState<"closed" | "open" | "closing">("closed");
-  const [copied, setCopied] = useState(false);
+  const [accountId, setAccountId] = useState(BANK_ACCOUNTS[0].id);
+  /** Which value was just copied ("number" or "swift"), if any */
+  const [copied, setCopied] = useState<string | null>(null);
   const closeTimer = useRef(0);
   const copyTimer = useRef(0);
   const uid = useId();
 
   const open = useCallback(() => {
     window.clearTimeout(closeTimer.current);
-    setCopied(false);
+    setCopied(null);
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) dialog.showModal();
     requestAnimationFrame(() => setPhase("open"));
@@ -92,18 +94,33 @@ export function GiveModal() {
     };
   }, [phase === "closed"]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const onCopy = async () => {
-    const ok = await copyText(BANK.accountNumber);
+  const account = BANK_ACCOUNTS.find((a) => a.id === accountId) ?? BANK_ACCOUNTS[0];
+
+  const onCopy = async (what: "number" | "swift", value: string) => {
+    const ok = await copyText(value);
     if (!ok) return;
-    setCopied(true);
+    setCopied(what);
     window.clearTimeout(copyTimer.current);
-    copyTimer.current = window.setTimeout(() => setCopied(false), 2200);
+    copyTimer.current = window.setTimeout(() => setCopied(null), 2200);
   };
+
+  const copyButton = (what: "number" | "swift", value: string, name: string) => (
+    <button
+      type="button"
+      className="give-modal__copy"
+      data-copied={copied === what || undefined}
+      onClick={() => onCopy(what, value)}
+      aria-label={copied === what ? `${name} copied` : `Copy ${name.toLowerCase()} ${value}`}
+    >
+      {copied === what ? <CheckIcon /> : <CopyIcon />}
+      <span>{copied === what ? "Copied" : "Copy"}</span>
+    </button>
+  );
 
   // Hand over to the pledge form so the team can thank and update the donor
   const tellUs = () => {
     close();
-    window.setTimeout(() => openContact("donate"), CLOSE_MS);
+    window.setTimeout(() => openContact("donate", { currency: account.id }), CLOSE_MS);
   };
 
   return (
@@ -142,48 +159,58 @@ export function GiveModal() {
             Donate by bank transfer
           </h2>
           <p id={`${uid}-desc`} className="give-modal__intro">
-            Every gift brings a child closer to a prosthetic limb this Christmas. Transfer any amount to the account
-            below.
+            Every gift brings a child closer to a prosthetic limb this Christmas. Transfer any amount in naira or US
+            dollars.
           </p>
 
-          {BANK.isPlaceholder && (
-            <p className="give-modal__notice" role="note">
-              Sample details for preview. Real account details are coming soon, so please don’t transfer yet.
-            </p>
-          )}
+          <div className="give-modal__currency" role="group" aria-label="Account currency">
+            {BANK_ACCOUNTS.map((a) => (
+              <button
+                key={a.id}
+                type="button"
+                aria-pressed={a.id === account.id}
+                onClick={() => {
+                  setAccountId(a.id);
+                  setCopied(null);
+                }}
+              >
+                {a.currency}
+              </button>
+            ))}
+          </div>
 
           <dl className="give-modal__details">
             <div className="give-modal__row">
               <dt>Bank name</dt>
-              <dd>{BANK.bankName}</dd>
+              <dd>{account.bankName}</dd>
             </div>
             <div className="give-modal__row">
               <dt>Account name</dt>
-              <dd>{BANK.accountName}</dd>
+              <dd>{account.accountName}</dd>
             </div>
             <div className="give-modal__row give-modal__row--number">
               <dt>Account number</dt>
               <dd>
-                <span className="give-modal__number">{BANK.accountNumber}</span>
-                <button
-                  type="button"
-                  className="give-modal__copy"
-                  data-copied={copied || undefined}
-                  onClick={onCopy}
-                  aria-label={copied ? "Account number copied" : `Copy account number ${BANK.accountNumber}`}
-                >
-                  {copied ? <CheckIcon /> : <CopyIcon />}
-                  <span>{copied ? "Copied" : "Copy"}</span>
-                </button>
+                <span className="give-modal__number">{account.accountNumber}</span>
+                {copyButton("number", account.accountNumber, "Account number")}
               </dd>
             </div>
+            {account.swift && (
+              <div className="give-modal__row give-modal__row--number">
+                <dt>SWIFT code</dt>
+                <dd>
+                  <span className="give-modal__number give-modal__number--sm">{account.swift}</span>
+                  {copyButton("swift", account.swift, "SWIFT code")}
+                </dd>
+              </div>
+            )}
             <div className="give-modal__row">
               <dt>Narration</dt>
-              <dd>{BANK.reference}</dd>
+              <dd>{GIVE_REFERENCE}</dd>
             </div>
           </dl>
           <p className="sr-only" aria-live="polite">
-            {copied ? "Account number copied to clipboard" : ""}
+            {copied === "number" ? "Account number copied to clipboard" : copied === "swift" ? "SWIFT code copied to clipboard" : ""}
           </p>
 
           <div className="give-modal__actions">

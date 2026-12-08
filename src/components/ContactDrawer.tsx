@@ -8,6 +8,7 @@ import {
   type ContactRequest,
   type ContactTab,
 } from "@/lib/contactOptions";
+import { DONATION_CURRENCIES } from "@/lib/campaign";
 
 type FieldDef = {
   key: string;
@@ -19,6 +20,8 @@ type FieldDef = {
   options?: string[];
   /** Sits beside the next field on wider drawers */
   half?: boolean;
+  /** A small select attached to the front of a text input (e.g. currency); defaults to its first option */
+  addon?: { key: string; label: string; options: { value: string; label: string }[] };
 };
 
 const FORMS: Record<ContactTab, { intro: string; submit: string; fields: FieldDef[] }> = {
@@ -55,7 +58,13 @@ const FORMS: Record<ContactTab, { intro: string; submit: string; fields: FieldDe
       { key: "fullName", label: "Full name", required: true, autoComplete: "name" },
       { key: "email", label: "Email address", type: "email", required: true, autoComplete: "email", placeholder: "you@example.com" },
       { key: "phone", label: "Phone number", type: "tel", required: true, autoComplete: "tel", placeholder: "+234 800 000 0000" },
-      { key: "amount", label: "Amount given", required: true, placeholder: "e.g. ₦50,000" },
+      {
+        key: "amount",
+        label: "Amount given",
+        required: true,
+        placeholder: "e.g. 50,000",
+        addon: { key: "currency", label: "Currency", options: DONATION_CURRENCIES },
+      },
     ],
   },
 };
@@ -91,7 +100,10 @@ const PHONE_RE = /^\+?[\d\s().-]{7,20}$/;
 type Values = Record<string, string>;
 type Status = "idle" | "sending" | "sent" | "error";
 
-const empty = (tab: ContactTab): Values => Object.fromEntries(FORMS[tab].fields.map((f) => [f.key, ""]));
+const empty = (tab: ContactTab): Values =>
+  Object.fromEntries(
+    FORMS[tab].fields.flatMap((f) => [[f.key, ""], ...(f.addon ? [[f.addon.key, f.addon.options[0].value]] : [])]),
+  );
 
 function validate(tab: ContactTab, values: Values) {
   const errors: Record<string, string> = {};
@@ -128,7 +140,7 @@ export function ContactDrawer() {
     // Preselect options (e.g. "Refer a child") without wiping what's typed
     if (preset) {
       const known = Object.fromEntries(
-        Object.entries(preset).filter(([k]) => FORMS[which].fields.some((f) => f.key === k)),
+        Object.entries(preset).filter(([k]) => FORMS[which].fields.some((f) => f.key === k || f.addon?.key === k)),
       );
       setValues((v) => ({ ...v, [which]: { ...v[which], ...known } }));
     }
@@ -375,6 +387,33 @@ export function ContactDrawer() {
                                 placeholder={f.placeholder}
                                 onChange={(e) => setField(f.key, e.target.value)}
                               />
+                            ) : f.addon ? (
+                              <div className="contact-form__addon">
+                                <div className="contact-form__select">
+                                  <select
+                                    name={f.addon.key}
+                                    value={v[f.addon.key]}
+                                    aria-label={f.addon.label}
+                                    className="contact-form__control"
+                                    onChange={(e) => setField(f.addon!.key, e.target.value)}
+                                  >
+                                    {f.addon.options.map((o) => (
+                                      <option key={o.value} value={o.value}>
+                                        {o.label}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </div>
+                                <input
+                                  {...common}
+                                  type="text"
+                                  inputMode="decimal"
+                                  autoComplete={f.autoComplete}
+                                  placeholder={f.placeholder}
+                                  maxLength={40}
+                                  onChange={(e) => setField(f.key, e.target.value)}
+                                />
+                              </div>
                             ) : (
                               <input
                                 {...common}

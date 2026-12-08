@@ -17,8 +17,9 @@ const STEPS: StickyStep[] = [
     label: "2. Financing",
     title: "See your cost",
     body: "You receive a clear care plan and price.",
-    image: "/assets/service-3d.webp",
-    alt: "Close-up of a 3D printer nozzle printing a part",
+    image: "/assets/clinician-design.webp",
+    alt: "A Dynalimb clinician reviewing a device design on a laptop",
+    position: "center 35%",
   },
   {
     label: "3. Application",
